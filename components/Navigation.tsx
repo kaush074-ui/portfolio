@@ -5,11 +5,11 @@ import { motion, AnimatePresence, useScroll } from 'framer-motion'
 import { Download, Menu, X } from 'lucide-react'
 
 const links = [
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About',      href: '#about',      num: '01' },
+  { label: 'Experience', href: '#experience', num: '02' },
+  { label: 'Work',       href: '#projects',   num: '03' },
+  { label: 'Skills',     href: '#skills',     num: '04' },
+  { label: 'Contact',    href: '#contact',    num: '05' },
 ]
 
 export default function Navigation() {
@@ -20,14 +20,15 @@ export default function Navigation() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 60)
+      setScrolled(window.scrollY > 40)
       const sections = links.map(l => l.href.slice(1))
       for (const id of [...sections].reverse()) {
         const el = document.getElementById(id)
-        if (el && window.scrollY >= el.offsetTop - 130) { setActive(id); break }
+        if (el && window.scrollY >= el.offsetTop - 150) { setActive(id); break }
       }
     }
     window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
@@ -36,87 +37,84 @@ export default function Navigation() {
     document.getElementById(href.slice(1))?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+
   return (
     <>
-      {/* Scroll progress */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-px z-[100] origin-left bg-violet-400/60"
+        className="fixed top-0 left-0 right-0 h-[2px] z-[100] origin-left bg-accent"
         style={{ scaleX: scrollYProgress }}
       />
 
       <motion.header
-        initial={{ y: -60, opacity: 0 }}
+        initial={{ y: -40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-[#111117]/80 backdrop-blur-xl border-b border-white/[0.065] py-4'
-            : 'bg-transparent py-6'
+            ? 'bg-bg/85 backdrop-blur-xl border-b border-line py-3'
+            : 'bg-transparent py-5'
         }`}
       >
-        <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-          {/* Wordmark */}
+        <div className="max-w-[1400px] mx-auto px-6 md:px-10 flex items-center justify-between">
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="font-mono text-sm font-medium text-[#F4F4F5] tracking-wide"
+            className="flex items-center gap-2.5"
           >
-            NK
+            <span className="w-7 h-7 rounded-full bg-ink text-bg font-display font-medium text-[13px] flex items-center justify-center leading-none">
+              N
+            </span>
+            <span className="hidden sm:inline font-display text-[15px] font-medium text-ink tracking-tight">
+              Navya Kaushik
+            </span>
           </button>
 
-          {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-1">
-            {links.map((link, i) => {
+            {links.map((link) => {
               const isActive = active === link.href.slice(1)
               return (
-                <motion.button
+                <button
                   key={link.label}
                   onClick={() => go(link.href)}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: i * 0.05 + 0.2 }}
-                  className={`relative px-3.5 py-1.5 text-sm transition-colors duration-200 rounded-md ${
-                    isActive ? 'text-[#F4F4F5]' : 'text-[#71717A] hover:text-[#A1A1AA]'
+                  className={`relative flex items-center gap-1.5 px-3 py-1.5 text-[13px] transition-colors duration-200 ${
+                    isActive ? 'text-ink' : 'text-ink-3 hover:text-ink'
                   }`}
                 >
+                  <span className="mono text-[10px] text-ink-4">{link.num}</span>
+                  <span>{link.label}</span>
                   {isActive && (
                     <motion.span
-                      layoutId="nav-bg"
-                      className="absolute inset-0 rounded-md bg-white/[0.06]"
+                      layoutId="nav-underline"
+                      className="absolute -bottom-0.5 left-3 right-3 h-px bg-accent"
                       transition={{ type: 'spring', stiffness: 380, damping: 35 }}
                     />
                   )}
-                  <span className="relative">{link.label}</span>
-                </motion.button>
+                </button>
               )
             })}
           </nav>
 
-          {/* CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <motion.a
-              href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/resume.pdf`}
+            <a
+              href={`${BASE}/resume.pdf`}
               download
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-sm text-[#71717A] hover:text-[#F4F4F5] border border-white/[0.08] hover:border-white/[0.14] transition-all duration-200"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-bg text-[12px] font-medium hover:bg-accent-2 transition-colors duration-200"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-3 h-3" />
               Resume
-            </motion.a>
+            </a>
           </div>
 
-          {/* Mobile toggle */}
           <button
-            className="md:hidden text-[#71717A] hover:text-[#F4F4F5] transition-colors"
+            className="md:hidden text-ink-2 p-1"
             onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </motion.header>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {mobileOpen && (
           <>
@@ -124,7 +122,7 @@ export default function Navigation() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm md:hidden"
+              className="fixed inset-0 z-40 bg-ink/20 backdrop-blur-sm md:hidden"
               onClick={() => setMobileOpen(false)}
             />
             <motion.div
@@ -132,22 +130,23 @@ export default function Navigation() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 32, stiffness: 320 }}
-              className="fixed right-0 top-0 bottom-0 w-64 z-50 bg-[#17171f] border-l border-white/[0.065] flex flex-col pt-20 pb-8 px-6"
+              className="fixed right-0 top-0 bottom-0 w-72 z-50 bg-bg border-l border-line flex flex-col pt-20 pb-8 px-6 md:hidden"
             >
               <nav className="flex flex-col gap-1">
                 {links.map(link => (
                   <button
                     key={link.label}
                     onClick={() => go(link.href)}
-                    className="text-left py-2.5 px-3 rounded-lg text-[#A1A1AA] hover:text-[#F4F4F5] hover:bg-white/[0.04] transition-all text-sm font-medium"
+                    className="flex items-baseline gap-3 text-left py-3 border-b border-line"
                   >
-                    {link.label}
+                    <span className="mono text-[11px] text-ink-4">{link.num}</span>
+                    <span className="text-ink text-[18px] font-display">{link.label}</span>
                   </button>
                 ))}
               </nav>
               <div className="mt-auto">
-                <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/resume.pdf`} download
-                  className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg border border-white/[0.1] text-sm text-[#A1A1AA] hover:text-[#F4F4F5] transition-all"
+                <a href={`${BASE}/resume.pdf`} download
+                  className="flex items-center justify-center gap-2 w-full py-3 rounded-full bg-ink text-bg text-sm font-medium"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Download Resume

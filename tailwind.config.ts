@@ -9,30 +9,32 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Fraunces', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['Fraunces', 'serif'],
+        body: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {
-        accent: '#A78BFA',
-        'accent-dim': 'rgba(167,139,250,0.12)',
-        'fg': '#F4F4F5',
-        'fg-muted': '#71717A',
-        'fg-subtle': '#3F3F46',
-        'border': 'rgba(255,255,255,0.065)',
-        'border-strong': 'rgba(255,255,255,0.11)',
+        bg:            '#FAF9F6',
+        'bg-2':        '#F0EFEA',
+        'bg-3':        '#E7E5DC',
+        ink:           '#1A1A1A',
+        'ink-2':       '#3A3A3A',
+        'ink-3':       '#6E6C66',
+        'ink-4':       '#A3A19A',
+        line:          'rgba(26,26,26,0.09)',
+        'line-strong': 'rgba(26,26,26,0.16)',
+        accent:        '#7C5CDB',
+        'accent-2':    '#5B3FC4',
+        'accent-soft': 'rgba(124,92,219,0.10)',
       },
       animation: {
-        'marquee': 'marquee 30s linear infinite',
-        'fade-up': 'fadeUp 0.6s ease-out forwards',
+        'marquee': 'marquee 40s linear infinite',
       },
       keyframes: {
         marquee: {
-          '0%': { transform: 'translateX(0)' },
+          '0%':   { transform: 'translateX(0)' },
           '100%': { transform: 'translateX(-50%)' },
-        },
-        fadeUp: {
-          from: { opacity: '0', transform: 'translateY(20px)' },
-          to:   { opacity: '1', transform: 'translateY(0)' },
         },
       },
     },

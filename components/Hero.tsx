@@ -2,184 +2,164 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Circle } from 'lucide-react'
+
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
 const stagger = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } },
+  show: { transition: { staggerChildren: 0.08, delayChildren: 0.15 } },
 }
 const item = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } },
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] } },
 }
+
+const stats = [
+  { n: '20K+', label: 'pediatric cardiac\narrest cases / yr' },
+  { n: '3M+',  label: 'americans w/ aortic\naneurysm' },
+  { n: '15K',  label: 'deaths / yr targeted\nby research' },
+  { n: '5',    label: 'venture capital\nfirms pitched' },
+]
 
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.55], [1, 0])
+  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '25%'])
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.12])
+  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '10%'])
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
 
   return (
     <section
       ref={ref}
       id="hero"
-      className="relative min-h-screen flex items-center overflow-hidden"
-      style={{ background: '#111117' }}
+      className="relative min-h-screen w-full overflow-hidden bg-bg"
     >
-      {/* Grain */}
-      <div className="grain pointer-events-none" />
+      {/* Full-bleed hero image */}
+      <motion.div
+        style={{ y: imgY, scale: imgScale }}
+        className="absolute inset-0 z-0"
+      >
+        <img
+          src={`${BASE}/gen/hero-bg.png`}
+          alt=""
+          className="w-full h-full object-cover"
+        />
+        {/* Light wash to preserve legibility */}
+        <div className="absolute inset-0 bg-gradient-to-r from-bg/85 via-bg/50 to-bg/25" />
+        <div className="absolute inset-0 bg-gradient-to-b from-bg/40 via-transparent to-bg/70" />
+      </motion.div>
 
-      {/* Very subtle top vignette — the ONLY background treatment */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: 'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124,58,237,0.07) 0%, transparent 70%)',
-        }}
-      />
-
-      {/* Horizontal rule across full width */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-white/[0.065]" />
-
+      {/* Content */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 w-full max-w-6xl mx-auto px-6"
+        className="relative z-10 min-h-screen flex flex-col justify-center max-w-[1400px] mx-auto px-6 md:px-10 pt-32 pb-24"
       >
-        <div className="grid lg:grid-cols-[1fr_380px] gap-16 items-center min-h-[calc(100vh-80px)] py-32">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-12 xl:gap-20 items-end">
 
-          {/* LEFT — Main content */}
+          {/* Left */}
           <motion.div
             variants={stagger}
             initial="hidden"
             animate="show"
             className="flex flex-col"
           >
-            {/* Label */}
-            <motion.div variants={item} className="flex items-center gap-3 mb-10">
-              <div className="w-1.5 h-1.5 rounded-full bg-violet-400" />
-              <span className="label">Biomedical Engineering · University of Minnesota · Class of 2028</span>
+            <motion.div variants={item} className="flex items-center gap-3 mb-8">
+              <div className="w-6 h-px bg-accent" />
+              <span className="eyebrow text-accent-2">00 - Portfolio · 2026</span>
             </motion.div>
 
-            {/* Name — THE hero moment */}
             <motion.h1 variants={item} className="display mb-8">
-              Navya<br />Kaushik.
+              Navya
+              <br />
+              <span className="italic font-light">Kaushik.</span>
             </motion.h1>
 
-            {/* Rule */}
-            <motion.div variants={item} className="rule mb-8 w-16" />
-
-            {/* Tagline */}
             <motion.p
               variants={item}
-              className="text-[#A1A1AA] text-xl font-light leading-relaxed max-w-lg mb-10"
-              style={{ letterSpacing: '-0.01em' }}
+              className="max-w-xl text-[20px] md:text-[23px] leading-[1.5] text-ink-2 font-normal mb-10"
             >
-              Engineering at the intersection of{' '}
-              <span className="text-[#F4F4F5] font-normal">biology,</span>{' '}
-              <span className="text-[#F4F4F5] font-normal">data,</span>{' '}
-              and{' '}
-              <span className="text-[#F4F4F5] font-normal">human impact.</span>
+              Biomedical engineer building the future of{' '}
+              <span className="text-ink font-medium italic font-display">pediatric cardiac care</span>
+              {' '}- designing devices, modeling tissue, and translating research into impact.
             </motion.p>
 
-            {/* CTAs */}
-            <motion.div variants={item} className="flex flex-wrap items-center gap-4 mb-16">
+            <motion.div variants={item} className="flex flex-wrap items-center gap-3 mb-16">
               <button
                 onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-                className="group flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F4F4F5] text-[#111117] text-sm font-semibold hover:bg-white transition-colors duration-200"
+                className="group flex items-center gap-2 px-7 py-3.5 rounded-full bg-ink text-bg text-[14px] font-semibold hover:bg-accent-2 transition-colors duration-200"
               >
                 View Work
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" />
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" />
               </button>
 
               <button
                 onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                className="text-sm font-medium text-[#71717A] hover:text-[#F4F4F5] transition-colors duration-200 link-hover"
+                className="px-7 py-3.5 rounded-full border border-line-strong text-ink text-[14px] font-semibold hover:bg-ink hover:text-bg transition-colors duration-200"
               >
-                Get in touch
+                Get in Touch
               </button>
-
-              <a
-                href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/resume.pdf`}
-                download
-                className="text-sm font-medium text-[#71717A] hover:text-[#F4F4F5] transition-colors duration-200 link-hover"
-              >
-                Download CV
-              </a>
             </motion.div>
 
-            {/* Stats — clean, no gradients */}
-            <motion.div variants={item} className="flex items-center gap-8">
-              {[
-                { n: '3M+',  label: 'patients\nimpacted' },
-                { n: '15K',  label: 'deaths\ntargeted' },
-                { n: '10K+', label: 'people\nengaged' },
-              ].map((s, i) => (
-                <div key={i} className="flex flex-col gap-1">
-                  <span className="text-2xl font-bold text-[#F4F4F5] tracking-tight" style={{ letterSpacing: '-0.03em' }}>
+            {/* Stats - 4 columns */}
+            <motion.div variants={item} className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8 max-w-2xl">
+              {stats.map((s, i) => (
+                <div key={i} className="flex flex-col gap-2 border-l-2 border-line-strong pl-4">
+                  <span className="font-display text-[36px] md:text-[42px] font-semibold tracking-tight leading-none text-ink">
                     {s.n}
                   </span>
-                  <span className="label whitespace-pre-line leading-snug">{s.label}</span>
+                  <span className="eyebrow whitespace-pre-line leading-[1.4] text-[11px]">
+                    {s.label}
+                  </span>
                 </div>
               ))}
             </motion.div>
           </motion.div>
 
-          {/* RIGHT — Current work card */}
+          {/* Right - floating frosted cards */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ delay: 0.7, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             className="hidden lg:flex flex-col gap-4"
           >
-            {/* Current research card */}
-            <div className="surface rounded-2xl p-6 space-y-5">
-              <div className="flex items-center justify-between">
-                <span className="label">Current Research</span>
+            <div className="card-glass rounded-2xl p-6">
+              <div className="flex items-center justify-between mb-4">
+                <span className="eyebrow">Current Research</span>
                 <div className="flex items-center gap-1.5">
                   <motion.span
-                    className="w-1.5 h-1.5 rounded-full bg-emerald-400"
+                    className="w-1.5 h-1.5 rounded-full bg-accent"
                     animate={{ opacity: [1, 0.3, 1] }}
                     transition={{ duration: 2, repeat: Infinity }}
                   />
-                  <span className="label text-[10px]">Active</span>
+                  <span className="mono text-[11px] font-semibold text-accent-2 tracking-wider uppercase">Active</span>
                 </div>
               </div>
-
-              <div>
-                <p className="text-[#F4F4F5] font-semibold text-sm leading-snug mb-1">
-                  Aortic Aneurysm Biomechanics
-                </p>
-                <p className="text-[#71717A] text-xs leading-relaxed">
-                  Finite element modeling of soft-tissue mechanics to predict rupture risk in aortic aneurysms.
-                </p>
-              </div>
-
-              <div className="rule" />
-
+              <p className="font-display text-[19px] leading-snug text-ink font-semibold mb-2">
+                Pediatric Mechanical CPR
+              </p>
+              <p className="text-[14px] text-ink-2 leading-relaxed mb-4">
+                Bakken Medical Device Center - a novel chest compression device for E-CPR & ECMO procedures.
+              </p>
+              <div className="rule mb-3" />
               <div className="flex flex-wrap gap-1.5">
-                {['MATLAB', 'Python', 'FEM', 'NumPy'].map(t => (
-                  <span key={t} className="font-mono text-[10px] px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.07] text-[#52525B]">
-                    {t}
-                  </span>
+                {['CAD', 'MATLAB', 'FMEA', 'Patent'].map(t => (
+                  <span key={t} className="chip">{t}</span>
                 ))}
               </div>
             </div>
 
-            {/* Mini availability card */}
-            <div className="surface rounded-2xl p-5 flex items-start gap-4">
-              <div className="w-8 h-8 rounded-lg bg-violet-500/15 border border-violet-500/20 flex items-center justify-center flex-shrink-0">
-                <div className="w-2 h-2 rounded-full bg-violet-400" />
+            <div className="card-glass rounded-2xl p-6 flex items-start gap-4">
+              <div className="w-10 h-10 rounded-xl bg-accent-soft border border-accent/25 flex items-center justify-center flex-shrink-0">
+                <Circle className="w-3 h-3 fill-accent text-accent" />
               </div>
-              <div>
-                <p className="text-[#F4F4F5] text-sm font-medium mb-0.5">Open to Internships</p>
-                <p className="text-[#71717A] text-xs">Seeking Summer 2026 roles in biomedical research, health tech, or data science.</p>
+              <div className="min-w-0">
+                <p className="text-ink text-[14.5px] font-semibold mb-1">Available for Summer 2027</p>
+                <p className="text-ink-2 text-[13px] leading-relaxed">
+                  Seeking biomedical R&D, med-device, or health-tech internships.
+                </p>
               </div>
-            </div>
-
-            {/* Hyundai stat */}
-            <div className="surface rounded-2xl p-5">
-              <p className="label mb-3">Industry Impact</p>
-              <p className="text-[#F4F4F5] text-2xl font-bold tracking-tight mb-1">10,000+</p>
-              <p className="text-[#71717A] text-xs">EV workshop attendees reached as Sustainability Intern at Hyundai Motors</p>
             </div>
           </motion.div>
         </div>
@@ -188,16 +168,17 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.4 }}
-          className="absolute bottom-8 left-6"
+          transition={{ delay: 1.6 }}
+          className="absolute bottom-8 left-6 md:left-10"
         >
-          <motion.div
-            animate={{ y: [0, 5, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-            className="flex flex-col items-center gap-2"
-          >
-            <div className="w-px h-10 bg-gradient-to-b from-transparent via-white/20 to-transparent" />
-          </motion.div>
+          <div className="flex items-center gap-3">
+            <motion.div
+              animate={{ y: [0, 6, 0] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+              className="w-px h-8 bg-gradient-to-b from-ink-4 to-transparent"
+            />
+            <span className="eyebrow text-[10px]">Scroll</span>
+          </div>
         </motion.div>
       </motion.div>
     </section>

@@ -2,89 +2,86 @@
 
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { Code2, Wrench, FlaskConical, BarChart3 } from 'lucide-react'
+import { Wrench, Cpu, Terminal } from 'lucide-react'
 
 const categories = [
   {
-    label: 'Programming',
-    icon: Code2,
-    skills: [
-      { name: 'Python', level: 90 },
-      { name: 'MATLAB', level: 88 },
-      { name: 'NumPy / Matplotlib', level: 85 },
-      { name: 'R', level: 72 },
-    ],
-  },
-  {
-    label: 'Tools & Platforms',
+    label: 'Engineering & Design',
     icon: Wrench,
+    caption: 'From concept to functional prototype.',
     skills: [
-      { name: 'PowerBI', level: 80 },
-      { name: 'Git', level: 78 },
-      { name: 'Docker', level: 65 },
-      { name: 'Raspberry Pi', level: 70 },
+      'CAD Software',
+      'Prototyping & Validation',
+      'Medical Device Design',
+      'Human-Centered Design',
+      'Risk Analysis (FMEA)',
+      'Patent Research',
     ],
   },
   {
-    label: 'Lab & Engineering',
-    icon: FlaskConical,
+    label: 'Data & AI',
+    icon: Cpu,
+    caption: 'Turning raw signal into insight.',
     skills: [
-      { name: 'Mechanical Testing', level: 88 },
-      { name: 'Pipetting & Sterile Technique', level: 82 },
-      { name: 'Signal Processing (ECG/EEG)', level: 75 },
-      { name: 'Prototyping', level: 72 },
+      'Python',
+      'MATLAB',
+      'R',
+      'NumPy',
+      'Machine Learning',
+      'Neural Networks',
+      'Biomedical AI',
+      'Signal Processing (ECG/EEG)',
     ],
   },
   {
-    label: 'Data Science',
-    icon: BarChart3,
+    label: 'Tools',
+    icon: Terminal,
+    caption: 'The stack that ships the work.',
     skills: [
-      { name: 'Statistical Analysis', level: 90 },
-      { name: 'Data Visualization', level: 88 },
-      { name: 'FEM Modeling', level: 78 },
-      { name: 'Microsoft / Google Suite', level: 92 },
+      'PowerBI',
+      'Docker',
+      'Git',
+      'MySQL',
+      'Photoshop',
+      'Raspberry Pi',
+      'Matplotlib',
     ],
   },
 ]
 
-const allSkills = [
-  'Python', 'MATLAB', 'NumPy', 'R', 'PowerBI', 'Git', 'Docker',
-  'Signal Processing', 'ECG', 'FEM Modeling', 'Statistical Analysis',
-  'Matplotlib', 'Raspberry Pi', 'Prototyping', 'Sterile Technique', 'Data Viz',
-]
-
-function Bar({ name, level, delay }: { name: string; level: number; delay: number }) {
+function Column({ cat, index }: { cat: typeof categories[0]; index: number }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-40px' })
+  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const Icon = cat.icon
   return (
-    <div ref={ref} className="group">
-      <div className="flex justify-between items-center mb-1.5">
-        <span className="text-[13px] text-[#71717A] group-hover:text-[#A1A1AA] transition-colors">{name}</span>
-        <motion.span
-          className="font-mono text-[11px] text-[#3F3F46]"
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ delay: delay + 0.5 }}
-        >
-          {level}%
-        </motion.span>
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 24 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ delay: index * 0.1, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+      className="card-solid rounded-[20px] p-8 flex flex-col"
+    >
+      <div className="w-12 h-12 rounded-2xl bg-accent-soft border border-accent/25 flex items-center justify-center mb-6">
+        <Icon className="w-5 h-5 text-accent-2" />
       </div>
-      <div className="h-px bg-white/[0.06] relative overflow-hidden">
-        <motion.div
-          className="absolute inset-y-0 left-0 bg-white/25"
-          initial={{ width: 0 }}
-          animate={inView ? { width: `${level}%` } : { width: 0 }}
-          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay }}
-        />
-        {/* Accent dot at tip */}
-        <motion.div
-          className="absolute top-0 bottom-0 w-px bg-violet-400"
-          initial={{ left: 0 }}
-          animate={inView ? { left: `${level}%` } : { left: 0 }}
-          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay }}
-        />
+      <p className="eyebrow mb-3">{`0${index + 1}`} - {cat.label}</p>
+      <p className="font-display text-[24px] md:text-[26px] font-semibold leading-tight text-ink mb-7">
+        {cat.caption}
+      </p>
+      <div className="flex flex-wrap gap-1.5 mt-auto">
+        {cat.skills.map((s, i) => (
+          <motion.span
+            key={s}
+            initial={{ opacity: 0, y: 8 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: index * 0.1 + 0.25 + i * 0.03, duration: 0.4 }}
+            className="chip"
+          >
+            {s}
+          </motion.span>
+        ))}
       </div>
-    </div>
+    </motion.div>
   )
 }
 
@@ -93,69 +90,28 @@ export default function Skills() {
   const inView = useInView(ref, { once: true, margin: '-100px' })
 
   return (
-    <section id="skills" className="relative py-32 border-b border-white/[0.065]">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="skills" className="relative py-32 md:py-40 border-t border-line bg-bg-2/40">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
         <motion.div
           ref={ref}
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
+          transition={{ duration: 0.7 }}
+          className="mb-20"
         >
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-1.5 h-1.5 rounded-full bg-violet-400" />
-            <span className="label">Skills</span>
+          <div className="flex items-center gap-4 mb-8">
+            <span className="eyebrow">04 - Skills</span>
+            <div className="flex-1 h-px bg-line" />
           </div>
-          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight" style={{ letterSpacing: '-0.03em' }}>
-            <span className="text-[#F4F4F5]">The full stack.</span>
+          <h2 className="h-section max-w-3xl">
+            A toolkit built across{' '}
+            <span className="italic font-light">the lab bench, the terminal, and the design studio</span>.
           </h2>
         </motion.div>
 
-        {/* 2×2 category grid */}
-        <div className="grid sm:grid-cols-2 gap-12 mb-20">
-          {categories.map((cat, ci) => {
-            const Icon = cat.icon
-            return (
-              <motion.div
-                key={cat.label}
-                initial={{ opacity: 0, y: 16 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: ci * 0.08, duration: 0.6 }}
-              >
-                <div className="flex items-center gap-2.5 mb-6">
-                  <Icon className="w-3.5 h-3.5 text-[#52525B]" />
-                  <span className="label">{cat.label}</span>
-                </div>
-                <div className="space-y-5">
-                  {cat.skills.map((s, si) => (
-                    <Bar key={s.name} name={s.name} level={s.level} delay={ci * 0.08 + si * 0.06 + 0.15} />
-                  ))}
-                </div>
-              </motion.div>
-            )
-          })}
+        <div className="grid md:grid-cols-3 gap-5 md:gap-6">
+          {categories.map((c, i) => <Column key={c.label} cat={c} index={i} />)}
         </div>
-
-        {/* Marquee */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.5 }}
-          className="relative overflow-hidden"
-        >
-          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-[#111117] to-transparent z-10" />
-          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-[#111117] to-transparent z-10" />
-          <div className="flex gap-3 animate-marquee w-max">
-            {[...allSkills, ...allSkills].map((s, i) => (
-              <span
-                key={i}
-                className="font-mono text-[11px] px-3.5 py-1.5 rounded-full border border-white/[0.065] text-[#3F3F46] whitespace-nowrap flex-shrink-0 hover:border-violet-400/30 hover:text-[#71717A] transition-colors"
-              >
-                {s}
-              </span>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   )

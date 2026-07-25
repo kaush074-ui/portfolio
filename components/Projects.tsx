@@ -1,131 +1,219 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
-import { X, Activity, Brain, Database, BarChart3, ArrowUpRight } from 'lucide-react'
+import { X, ArrowUpRight, Github } from 'lucide-react'
+
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+const GITHUB_PROFILE = 'https://github.com/kaush074-ui'
 
 const projects = [
   {
     id: 1,
-    title: 'Heart Rate & Stress Study',
-    short: 'Biometric analysis of student physiological stress response under academic conditions.',
-    long: 'A data-driven investigation into physiological stress responses among university students. Collected and analyzed heart rate variability (HRV) data from volunteers during high-stress academic events including exams and presentations. Applied signal processing techniques and statistical models to identify meaningful patterns in autonomic nervous system response.',
-    icon: Activity,
-    tags: ['Python', 'NumPy', 'Signal Processing', 'ECG', 'Statistical Analysis'],
-    period: 'Mar 2024 — Aug 2024',
-    type: 'Research',
+    title: 'Pediatric Mechanical CPR Device',
+    subtitle: 'A dedicated compression device for E-CPR and ECMO in children.',
+    long: 'A novel mechanical CPR device designed specifically for pediatric E-CPR and ECMO procedures, addressing the current absence of a dedicated tool for pediatric chest compressions. My contribution spans CAD prototyping, MATLAB-driven simulation of compression consistency, provisional patent filing, feasibility analysis, and commercialization strategy.',
+    image: `${BASE}/gen/proj-cpr.png`,
+    tag: 'Medical Device',
+    period: 'Jun 2026 to Present',
+    tags: ['CAD', 'MATLAB', 'FMEA', 'Patent', 'Prototyping'],
     highlights: [
-      'Designed custom data collection protocol for stress biomarker capture',
-      'Applied ECG signal processing to isolate HRV features',
-      'Built statistical models correlating academic stressors with physiological response',
+      'Novel pediatric mechanical CPR device for E-CPR and ECMO',
+      'Provisional patent application filed',
+      'Investor pitches to 5 VC firms',
+      'Functional prototype ready for bench testing',
     ],
+    github: GITHUB_PROFILE,
   },
   {
     id: 2,
-    title: 'Aortic Aneurysm FEM Modeling',
-    short: 'Finite element models of aneurysm growth to predict rupture risk in 3M+ patients.',
-    long: 'As part of the Barocas Lab, contributed to building finite element models that simulate mechanical behavior of aortic tissue under pathological conditions. Integrated experimentally collected stress-strain data from real aortic tissue samples with computational frameworks to improve rupture-risk prediction.',
-    icon: Brain,
-    tags: ['MATLAB', 'Python', 'FEM', 'Biomechanics', 'NumPy'],
-    period: 'Sep 2025 — Present',
-    type: 'Research',
+    title: 'AnalyzerAI',
+    subtitle: 'AI-powered biomechanical data analysis with rule-based guardrails.',
+    long: 'A structured specialist-guide system that automates interpretation of uniaxial, biaxial, peel, and shear tissue testing data. Every statistical output is code-computed via a Python pipeline (pandas, scipy, matplotlib) - computing toe-region modulus, high-strain modulus, peak stress, and cycle-to-cycle relaxation. Purpose-built for ATAA research.',
+    image: `${BASE}/gen/proj-analyzer.png`,
+    tag: 'AI · Biomechanics',
+    period: 'Jun 2026 - Present',
+    tags: ['Python', 'pandas', 'scipy', 'matplotlib', 'ATAA'],
     highlights: [
-      'Mechanical testing on cadaveric aortic tissue specimens',
-      'Stress-strain curve analysis with multi-protocol MATLAB pipelines',
-      'Collaborative integration with graduate-level FEM simulation teams',
+      'Intake interview flow with anomaly detection',
+      'Rule-based guardrails: all stats code-computed, never estimated',
+      'Stress-strain pipeline computes modulus, peak stress, relaxation',
+      'ATAA specialist knowledge base w/ UTS baselines & artifact signatures',
     ],
+    github: GITHUB_PROFILE,
   },
   {
     id: 3,
-    title: 'EV Energy Efficiency Analysis',
-    short: 'Technical analysis of EV power management for Hyundai\'s India market strategy.',
-    long: 'Led a technical deep-dive into energy efficiency parameters across EV models in Hyundai\'s lineup. Drew parallels between power optimization strategies in EVs and analogous challenges in biomedical device design. Produced consumer-facing presentations engaging 10,000+ attendees.',
-    icon: Database,
-    tags: ['Data Analysis', 'PowerBI', 'Python', 'Sustainability', 'EV Systems'],
-    period: 'Mar 2024 — Aug 2024',
-    type: 'Industry',
+    title: 'Aortic Aneurysm FEM Modeling',
+    subtitle: 'Finite element models of aneurysm biomechanics for rupture-risk assessment.',
+    long: 'Contribution to the Barocas Lab research program on aortic aneurysm rupture risk. Runs mechanical characterization on ex vivo aortic specimens and integrates the resulting stress-strain data into finite element models that predict wall stress, growth, and rupture susceptibility.',
+    image: `${BASE}/gen/proj-fem.png`,
+    tag: 'Research · FEM',
+    period: 'Sep 2025 - Present',
+    tags: ['MATLAB', 'Python', 'NumPy', 'FEM', 'Biomechanics'],
     highlights: [
-      'Analyzed energy efficiency across 8+ EV models in Hyundai\'s portfolio',
-      'Built PowerBI dashboards for real-time fleet performance tracking',
-      'Led 10+ workshops reaching 10,000+ prospective EV owners',
+      'Uniaxial tensile testing on ex vivo aortic tissue',
+      'Stress-strain analysis with statistical remodeling patterns',
+      'Integration into predictive FEM simulations',
     ],
+    github: GITHUB_PROFILE,
   },
   {
     id: 4,
-    title: 'Residential Operations Tracking',
-    short: 'Logistics system supporting 800+ students across package and key management.',
-    long: 'Designed and maintained tracking systems for package logistics and key management across a residential hall community. Applied data organization principles to improve operational throughput, maintaining a 95%+ resolution rate for student concerns.',
-    icon: BarChart3,
-    tags: ['Operations', 'Data Tracking', 'CMS', 'Process Design'],
-    period: 'Mar 2025 — Present',
-    type: 'Operations',
+    title: 'Heart Rate & Stress Study',
+    subtitle: 'Physiological stress response of students under academic conditions.',
+    long: 'An independent study collecting heart-rate data from student volunteers under stress conditions (exams, presentations). Includes an AI model that accepts live heart-rate scores and returns instant stress-level analysis.',
+    image: `${BASE}/gen/proj-heart.png`,
+    tag: 'Independent Study',
+    period: 'Mar - May 2025',
+    tags: ['Python', 'Signal Processing', 'ECG', 'AI Model'],
     highlights: [
-      '1,500+ packages processed per semester with zero loss record',
-      '200+ key checkouts managed monthly with digital audit trail',
-      '95%+ resolution rate across all student requests',
+      'Custom HR data collection under academic stressors',
+      'Live-input AI model for real-time stress-level analysis',
     ],
+    github: GITHUB_PROFILE,
   },
 ]
 
 function Modal({ project, onClose }: { project: typeof projects[0]; onClose: () => void }) {
-  const Icon = project.icon
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [onClose])
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[80] flex items-center justify-center p-4 md:p-8"
       onClick={onClose}
     >
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-md" />
+      <div className="absolute inset-0 bg-ink/40 backdrop-blur-md" />
       <motion.div
-        initial={{ scale: 0.95, opacity: 0, y: 10 }}
+        initial={{ scale: 0.96, opacity: 0, y: 20 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
-        exit={{ scale: 0.95, opacity: 0, y: 10 }}
-        transition={{ type: 'spring', stiffness: 350, damping: 32 }}
-        className="relative max-w-lg w-full bg-[#17171f] border border-white/[0.1] rounded-2xl overflow-hidden"
+        exit={{ scale: 0.97, opacity: 0, y: 20 }}
+        transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+        className="relative max-w-3xl w-full max-h-[92vh] overflow-y-auto bg-bg rounded-[24px] border border-line shadow-2xl"
         onClick={e => e.stopPropagation()}
       >
-        <div className="p-7">
-          <div className="flex items-start justify-between mb-6">
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center flex-shrink-0">
-                <Icon className="w-4.5 h-4.5 text-[#71717A]" />
-              </div>
-              <div>
-                <p className="font-mono text-[11px] text-[#3F3F46] mb-1">{project.type} · {project.period}</p>
-                <h3 className="text-[#F4F4F5] font-bold text-lg leading-snug">{project.title}</h3>
-              </div>
-            </div>
-            <button onClick={onClose} className="text-[#3F3F46] hover:text-[#71717A] transition-colors p-1">
-              <X className="w-4 h-4" />
-            </button>
+        <div className="relative aspect-[16/9] overflow-hidden">
+          <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-bg/90 border border-line flex items-center justify-center text-ink hover:bg-ink hover:text-bg transition-colors"
+            aria-label="Close"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="p-8 md:p-10">
+          <div className="flex items-center gap-3 mb-4 flex-wrap">
+            <span className="chip chip-accent">{project.tag}</span>
+            <span className="mono text-[11px] text-ink-3">{project.period}</span>
           </div>
+          <h3 className="font-display text-[32px] md:text-[40px] font-semibold leading-[1.1] text-ink mb-5 tracking-tight">
+            {project.title}
+          </h3>
+          <p className="text-[17px] text-ink-2 leading-[1.65] mb-8 font-normal">
+            {project.long}
+          </p>
 
-          <div className="rule mb-5" />
-
-          <p className="text-[#71717A] text-[14px] leading-relaxed mb-6">{project.long}</p>
-
-          <p className="label mb-3">Key Contributions</p>
-          <ul className="space-y-2 mb-6">
+          <p className="eyebrow mb-4">Highlights</p>
+          <ul className="space-y-3 mb-8">
             {project.highlights.map((h, i) => (
-              <li key={i} className="flex gap-3 text-[13px] text-[#71717A]">
-                <span className="mt-1.5 w-1 h-1 rounded-full bg-[#3F3F46] flex-shrink-0" />
-                {h}
+              <li key={i} className="flex gap-3 text-[15.5px] text-ink-2 leading-relaxed">
+                <span className="mt-2 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
+                <span>{h}</span>
               </li>
             ))}
           </ul>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2 pt-6 border-t border-line mb-8">
             {project.tags.map(t => (
-              <span key={t} className="font-mono text-[10px] px-2 py-0.5 rounded border border-white/[0.07] text-[#52525B] bg-white/[0.02]">
-                {t}
-              </span>
+              <span key={t} className="chip">{t}</span>
             ))}
           </div>
+
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor
+            className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-ink text-bg text-[13.5px] font-semibold hover:bg-accent-2 transition-colors"
+          >
+            <Github className="w-4 h-4" />
+            View on GitHub
+          </a>
         </div>
       </motion.div>
     </motion.div>
+  )
+}
+
+function Tile({ project, index, wide }: { project: typeof projects[0]; index: number; wide: boolean }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-80px' })
+  return (
+    <motion.button
+      ref={ref}
+      initial={{ opacity: 0, y: 40 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ delay: index * 0.06, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+      onClick={() => (project as any).onOpen()}
+      data-cursor
+      className="group relative text-left rounded-[20px] overflow-hidden bg-bg-2 border border-line hover:border-line-strong transition-all duration-300 w-full"
+    >
+      <div className={`relative overflow-hidden ${wide ? 'aspect-[16/8]' : 'aspect-[4/3]'}`}>
+        <motion.img
+          src={project.image}
+          alt={project.title}
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute top-4 left-4 flex items-center gap-2">
+          <span className="chip chip-accent bg-bg/95 backdrop-blur-sm">{project.tag}</span>
+        </div>
+        <div className="absolute top-4 right-4 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+          <span
+            role="link"
+            aria-label="View on GitHub"
+            onClick={(e) => {
+              e.stopPropagation()
+              window.open(project.github, '_blank', 'noopener,noreferrer')
+            }}
+            className="w-10 h-10 rounded-full bg-ink text-bg flex items-center justify-center hover:bg-accent-2 transition-colors"
+          >
+            <Github className="w-4 h-4" />
+          </span>
+          <span className="w-10 h-10 rounded-full bg-bg/95 backdrop-blur-sm border border-line flex items-center justify-center">
+            <ArrowUpRight className="w-4 h-4 text-ink" />
+          </span>
+        </div>
+      </div>
+      <div className="p-6 md:p-8">
+        <div className="flex items-center gap-2 mb-3">
+          <span className="mono text-[11.5px] font-semibold text-ink-2 uppercase tracking-wider">{project.period}</span>
+        </div>
+        <h3 className="font-display text-[24px] md:text-[30px] font-semibold leading-[1.15] text-ink mb-3 tracking-tight group-hover:text-accent-2 transition-colors">
+          {project.title}
+        </h3>
+        <p className="text-[15.5px] text-ink-2 leading-[1.6] mb-6 font-normal">
+          {project.subtitle}
+        </p>
+        <div className="flex flex-wrap gap-1.5">
+          {project.tags.slice(0, 4).map(t => (
+            <span key={t} className="chip">{t}</span>
+          ))}
+        </div>
+      </div>
+    </motion.button>
   )
 }
 
@@ -135,68 +223,31 @@ export default function Projects() {
   const [selected, setSelected] = useState<typeof projects[0] | null>(null)
 
   return (
-    <section id="projects" className="relative py-32 border-b border-white/[0.065]">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="projects" className="relative py-32 md:py-40 border-t border-line">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10">
         <motion.div
           ref={ref}
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
+          transition={{ duration: 0.7 }}
+          className="mb-20"
         >
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-1.5 h-1.5 rounded-full bg-violet-400" />
-            <span className="label">Projects</span>
+          <div className="flex items-center gap-4 mb-8">
+            <span className="eyebrow">03 - Selected Work</span>
+            <div className="flex-1 h-px bg-line" />
           </div>
-          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight" style={{ letterSpacing: '-0.03em' }}>
-            <span className="text-[#F4F4F5]">Work that matters.</span>
+          <h2 className="h-section max-w-4xl">
+            Five projects spanning{' '}
+            <span className="italic font-light text-accent-2">medical devices, biomechanics, and applied AI</span>.
           </h2>
         </motion.div>
 
-        {/* Grid */}
-        <div className="grid sm:grid-cols-2 gap-px bg-white/[0.065] rounded-2xl overflow-hidden border border-white/[0.065]">
-          {projects.map((project, i) => {
-            const Icon = project.icon
-            return (
-              <motion.button
-                key={project.id}
-                onClick={() => setSelected(project)}
-                initial={{ opacity: 0 }}
-                animate={inView ? { opacity: 1 } : {}}
-                transition={{ delay: i * 0.07, duration: 0.5 }}
-                className="group text-left p-7 bg-[#111117] hover:bg-[#17171f] transition-colors duration-200 relative"
-                data-cursor
-              >
-                {/* Top row */}
-                <div className="flex items-start justify-between mb-5">
-                  <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/[0.07] flex items-center justify-center">
-                    <Icon className="w-4 h-4 text-[#52525B] group-hover:text-[#A78BFA] transition-colors duration-200" />
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] text-[#3F3F46]">{project.type}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#3F3F46] group-hover:text-[#71717A] transition-colors -translate-y-px group-hover:translate-x-px group-hover:-translate-y-0.5 duration-200" />
-                  </div>
-                </div>
-
-                <p className="text-[#F4F4F5] font-semibold text-[15px] mb-2 leading-snug">{project.title}</p>
-                <p className="text-[#52525B] text-[13px] leading-relaxed mb-5">{project.short}</p>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-1.5">
-                  {project.tags.slice(0, 3).map(t => (
-                    <span key={t} className="font-mono text-[10px] px-2 py-0.5 rounded bg-white/[0.02] border border-white/[0.06] text-[#3F3F46]">
-                      {t}
-                    </span>
-                  ))}
-                  {project.tags.length > 3 && (
-                    <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-white/[0.02] border border-white/[0.06] text-[#3F3F46]">
-                      +{project.tags.length - 3}
-                    </span>
-                  )}
-                </div>
-              </motion.button>
-            )
-          })}
+        <div className="grid md:grid-cols-2 gap-5 md:gap-6">
+          {projects.map((p, i) => (
+            <div key={p.id}>
+              <Tile project={{ ...p, onOpen: () => setSelected(p) } as any} index={i} wide={false} />
+            </div>
+          ))}
         </div>
       </div>
 

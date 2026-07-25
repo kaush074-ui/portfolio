@@ -2,89 +2,124 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  --bg:           #111117;
-  --bg-subtle:    #17171f;
-  --fg:           #EDEDF0;
-  --fg-muted:     #8B8B99;
-  --fg-subtle:    #4B4B5A;
-  --border:       rgba(255, 255, 255, 0.09);
-  --border-strong:rgba(255, 255, 255, 0.15);
-  --accent:       #A78BFA;
-  --accent-dim:   rgba(167, 139, 250, 0.14);
+  --bg:           #FAF9F6;
+  --bg-2:         #F0EFEA;
+  --bg-3:         #E7E5DC;
+  --ink:          #141414;
+  --ink-2:        #2A2A2A;
+  --ink-3:        #55534E;
+  --ink-4:        #8F8D86;
+  --line:         rgba(20,20,20,0.11);
+  --line-strong:  rgba(20,20,20,0.20);
+  --accent:       #6A47D3;
+  --accent-2:     #4E30B8;
+  --accent-soft:  rgba(106,71,211,0.10);
 }
 
 * { box-sizing: border-box; padding: 0; margin: 0; }
 
-html { scroll-behavior: smooth; cursor: none; }
+html {
+  scroll-behavior: smooth;
+  cursor: none;
+  background: var(--bg);
+}
 
 body {
   background: var(--bg);
-  color: var(--fg);
+  color: var(--ink);
   font-family: 'Inter', system-ui, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-*, *::before, *::after { cursor: none !important; }
+@media (pointer: coarse) {
+  html, body { cursor: auto; }
+  *, *::before, *::after { cursor: auto !important; }
+}
 
-/* Scrollbar */
-::-webkit-scrollbar { width: 3px; }
+@media (pointer: fine) {
+  *, *::before, *::after { cursor: none !important; }
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #4B4B5A; border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: #A78BFA; }
+::-webkit-scrollbar-thumb { background: var(--ink-4); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-/* Selection */
-::selection { background: rgba(167,139,250,0.25); color: #EDEDF0; }
+::selection { background: var(--accent-soft); color: var(--ink); }
 
 /* ---------- Typography ---------- */
+.font-display { font-family: 'Fraunces', serif; font-optical-sizing: auto; }
+
 .display {
-  font-size: clamp(60px, 10vw, 108px);
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-family: 'Fraunces', serif;
+  font-size: clamp(60px, 9.5vw, 120px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
   line-height: 0.95;
-  color: #EDEDF0;
+  color: var(--ink);
 }
 
-.label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--fg-subtle);
+.h-section {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(42px, 5.8vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: var(--ink);
 }
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; }
 
 /* ---------- Surfaces ---------- */
-/* Lighter, more visible surfaces */
-.surface {
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+.panel {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
 }
 
-.surface-raised {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.13);
+.card-glass {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: 0 1px 2px rgba(26,26,26,0.03), 0 8px 32px rgba(26,26,26,0.05);
 }
 
-/* ---------- Grain texture ---------- */
+.card-solid {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(26,26,26,0.03);
+}
+
+/* ---------- Grain (very soft on light bg) ---------- */
 .grain::before {
   content: '';
   position: fixed;
   inset: -200%;
   width: 400%;
   height: 400%;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.035;
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
   animation: grain 8s steps(10) infinite;
+  mix-blend-mode: multiply;
 }
-
 @keyframes grain {
   0%, 100% { transform: translate(0, 0); }
   10%  { transform: translate(-5%, -10%); }
@@ -98,10 +133,7 @@ body {
   90%  { transform: translate(-10%, 10%); }
 }
 
-/* ---------- Dividers ---------- */
-.rule { height: 1px; background: rgba(255,255,255,0.09); }
-
-/* ---------- Link hover underline ---------- */
+/* ---------- Underline hover ---------- */
 .link-hover {
   position: relative;
   transition: color 0.2s;
@@ -109,18 +141,43 @@ body {
 .link-hover::after {
   content: '';
   position: absolute;
-  bottom: -1px;
+  bottom: -2px;
   left: 0;
   width: 0;
   height: 1px;
-  background: #A78BFA;
-  transition: width 0.25s ease;
+  background: var(--accent);
+  transition: width 0.3s ease;
 }
 .link-hover:hover::after { width: 100%; }
 
 /* ---------- Marquee ---------- */
+.animate-marquee { animation: marquee 40s linear infinite; }
 @keyframes marquee {
   0%   { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
-.animate-marquee { animation: marquee 30s linear infinite; }
+
+/* ---------- Dividers ---------- */
+.rule { height: 1px; background: var(--line); }
+
+/* ---------- Chip ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(26,26,26,0.05);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.chip-accent {
+  background: var(--accent-soft);
+  color: var(--accent-2);
+  border-color: rgba(124,92,219,0.25);
+}
