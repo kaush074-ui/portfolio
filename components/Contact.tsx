@@ -102,7 +102,7 @@ export default function Contact() {
               <div>
                 <p className="eyebrow mb-3">Looking For</p>
                 <p className="text-[17px] text-ink-2 leading-[1.6] max-w-md">
-                  Summer 2027 internships in medical device R&amp;D, health tech, and biomedical AI.
+                  Winter 2026 and Summer 2027 internships in medical device R&amp;D, health tech, and biomedical AI.
                 </p>
               </div>
 

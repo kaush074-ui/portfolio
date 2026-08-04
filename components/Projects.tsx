@@ -20,7 +20,6 @@ const projects = [
     highlights: [
       'Novel pediatric mechanical CPR device for E-CPR and ECMO',
       'Provisional patent application filed',
-      'Investor pitches to 5 VC firms',
       'Functional prototype ready for bench testing',
     ],
     github: GITHUB_PROFILE,

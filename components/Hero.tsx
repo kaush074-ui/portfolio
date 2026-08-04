@@ -155,7 +155,7 @@ export default function Hero() {
                 <Circle className="w-3 h-3 fill-accent text-accent" />
               </div>
               <div className="min-w-0">
-                <p className="text-ink text-[14.5px] font-semibold mb-1">Available for Summer 2027</p>
+                <p className="text-ink text-[14.5px] font-semibold mb-1">Available for Winter 2026 &amp; Summer 2027</p>
                 <p className="text-ink-2 text-[13px] leading-relaxed">
                   Seeking biomedical R&D, med-device, or health-tech internships.
                 </p>
